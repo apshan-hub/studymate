@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Login | StudyMate AI</title>
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-family: "Inter", sans-serif;
+
+            background:
+                radial-gradient(
+                    circle at 20% 20%,
+                    rgba(108,99,255,.18),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 80% 80%,
+                    rgba(139,131,255,.12),
+                    transparent 30%
+                ),
+                #070812;
+
+            color: white;
+        }
+
+
+        /* BACKGROUND ORBS */
+
+        .background-orb {
+            position: fixed;
+
+            width: 250px;
+            height: 250px;
+
+            border-radius: 50%;
+
+            filter: blur(80px);
+
+            opacity: .25;
+
+            pointer-events: none;
+        }
+
+        .orb-one {
+            background: #6c63ff;
+
+            top: -100px;
+            left: -80px;
+        }
+
+        .orb-two {
+            background: #9b5cff;
+
+            right: -100px;
+            bottom: -100px;
+        }
+
+
+        /* LOGIN CONTAINER */
+
+        .login-container {
+
+            width: 100%;
+            max-width: 430px;
+
+            margin: 20px;
+
+            padding: 35px;
+
+            background:
+                rgba(17,20,33,.88);
+
+            border:
+                1px solid #24283a;
+
+            border-radius: 22px;
+
+            box-shadow:
+                0 30px 80px rgba(0,0,0,.45);
+
+            backdrop-filter: blur(20px);
+
+            animation:
+                loginAppear .6s ease;
+        }
+
+
+        @keyframes loginAppear {
+
+            from {
+                opacity: 0;
+                transform:
+                    translateY(25px)
+                    scale(.96);
+            }
+
+            to {
+                opacity: 1;
+                transform:
+                    translateY(0)
+                    scale(1);
+            }
+
+        }
+
+
+        /* LOGO */
+
+        .login-logo {
+
+            display: flex;
+
+            justify-content: center;
+
+            margin-bottom: 18px;
+        }
+
+        .logo-box {
+
+            width: 62px;
+            height: 62px;
+
+            display: grid;
+            place-items: center;
+
+            border-radius: 17px;
+
+            font-size: 25px;
+            font-weight: 800;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #6c63ff,
+                    #8b83ff
+                );
+
+            box-shadow:
+                0 0 35px rgba(108,99,255,.4);
+
+            animation:
+                logoPulse 3s infinite;
+        }
+
+
+        @keyframes logoPulse {
+
+            0%, 100% {
+                box-shadow:
+                    0 0 20px rgba(108,99,255,.3);
+            }
+
+            50% {
+                box-shadow:
+                    0 0 45px rgba(108,99,255,.65);
+            }
+
+        }
+
+
+        /* TITLE */
+
+        .login-title {
+            text-align: center;
+        }
+
+        .login-title h1 {
+
+            margin: 0;
+
+            font-size: 25px;
+
+            letter-spacing: -.5px;
+        }
+
+        .login-title h1 span {
+            color: #8b83ff;
+        }
+
+        .login-title p {
+
+            color: #9298ad;
+
+            font-size: 11px;
+
+            line-height: 1.6;
+
+            margin-top: 8px;
+        }
+
+
+        /* FORM */
+
+        .login-form {
+            margin-top: 28px;
+        }
+
+        .input-group {
+            margin-bottom: 17px;
+        }
+
+        .input-group label {
+
+            display: block;
+
+            color: #c7cad8;
+
+            font-size: 10px;
+
+            font-weight: 600;
+
+            margin-bottom: 8px;
+        }
+
+
+        .input-wrapper {
+            position: relative;
+        }
+
+
+        .input-icon {
+
+            position: absolute;
+
+            left: 14px;
+            top: 50%;
+
+            transform:
+                translateY(-50%);
+
+            font-size: 13px;
+
+            color: #73798f;
+        }
+
+
+        .input-wrapper input {
+
+            width: 100%;
+
+            height: 46px;
+
+            padding:
+                0 45px;
+
+            border:
+                1px solid #292d40;
+
+            border-radius: 10px;
+
+            outline: none;
+
+            background:
+                #151827;
+
+            color: white;
+
+            font-family: inherit;
+
+            font-size: 11px;
+
+            transition: .25s;
+        }
+
+
+        .input-wrapper input:focus {
+
+            border-color:
+                #6c63ff;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(108,99,255,.1);
+        }
+
+
+        .password-toggle {
+
+            position: absolute;
+
+            right: 13px;
+            top: 50%;
+
+            transform:
+                translateY(-50%);
+
+            border: none;
+
+            background: transparent;
+
+            color: #777d91;
+
+            cursor: pointer;
+
+            font-size: 13px;
+        }
+
+        .password-toggle:hover {
+            color: white;
+        }
+
+
+        /* OPTIONS */
+
+        .login-options {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin: 5px 0 20px;
+
+            font-size: 9px;
+        }
+
+
+        .remember {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 6px;
+
+            color: #9298ad;
+
+            cursor: pointer;
+        }
+
+        .remember input {
+            accent-color: #6c63ff;
+        }
+
+
+        .forgot {
+
+            color: #8b83ff;
+
+            cursor: pointer;
+
+            text-decoration: none;
+        }
+
+        .forgot:hover {
+            text-decoration: underline;
+        }
+
+
+        /* LOGIN BUTTON */
+
+        .login-button {
+
+            width: 100%;
+
+            height: 46px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            color: white;
+
+            font-family: inherit;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #6c63ff,
+                    #8b83ff
+                );
+
+            box-shadow:
+                0 10px 25px
+                rgba(108,99,255,.25);
+
+            transition: .25s;
+        }
+
+
+        .login-button:hover {
+
+            transform:
+                translateY(-2px);
+
+            box-shadow:
+                0 15px 35px
+                rgba(108,99,255,.4);
+        }
+
+
+        .login-button:active {
+
+            transform:
+                translateY(0);
+        }
+
+
+        /* DIVIDER */
+
+        .divider {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            margin: 23px 0;
+
+            color: #60667a;
+
+            font-size: 8px;
+        }
+
+
+        .divider::before,
+        .divider::after {
+
+            content: "";
+
+            flex: 1;
+
+            height: 1px;
+
+            background: #272b3d;
+        }
+
+
+        /* DEMO LOGIN */
+
+        .demo-button {
+
+            width: 100%;
+
+            height: 44px;
+
+            border:
+                1px solid #292d40;
+
+            border-radius: 10px;
+
+            background:
+                #151827;
+
+            color: #d8dbea;
+
+            font-family: inherit;
+
+            font-size: 10px;
+
+            cursor: pointer;
+
+            transition: .25s;
+        }
+
+
+        .demo-button:hover {
+
+            border-color:
+                #6c63ff;
+
+            background:
+                rgba(108,99,255,.08);
+        }
+
+
+        /* SIGN UP */
+
+        .signup {
+
+            text-align: center;
+
+            margin-top: 24px;
+
+            color: #7f859a;
+
+            font-size: 10px;
+        }
+
+
+        .signup a {
+
+            color: #8b83ff;
+
+            text-decoration: none;
+
+            font-weight: 700;
+
+        }
+
+
+        .signup a:hover {
+            text-decoration: underline;
+        }
+
+
+        /* BACK HOME */
+
+        .back-home {
+
+            display: block;
+
+            text-align: center;
+
+            margin-top: 20px;
+
+            color: #686e83;
+
+            font-size: 9px;
+
+            text-decoration: none;
+        }
+
+
+        .back-home:hover {
+            color: white;
+        }
+
+
+        /* ERROR */
+
+        .error-message {
+
+            display: none;
+
+            margin-bottom: 15px;
+
+            padding: 10px;
+
+            border-radius: 8px;
+
+            background:
+                rgba(255,70,70,.08);
+
+            border:
+                1px solid
+                rgba(255,70,70,.2);
+
+            color: #ff8c8c;
+
+            font-size: 9px;
+
+            text-align: center;
+        }
+
+
+        /* MOBILE */
+
+        @media(max-width:500px) {
+
+            .login-container {
+
+                padding: 27px 22px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- BACKGROUND -->
+
+<div class="background-orb orb-one"></div>
+
+<div class="background-orb orb-two"></div>
+
+
+
+<!-- LOGIN CARD -->
+
+<div class="login-container">
+
+
+    <!-- LOGO -->
+
+    <div class="login-logo">
+
+        <div class="logo-box">
+            S
+        </div>
+
+    </div>
+
+
+    <!-- TITLE -->
+
+    <div class="login-title">
+
+        <h1>
+            Welcome to StudyMate <span>AI</span>
+        </h1>
+
+        <p>
+            Sign in to continue your smart learning journey.
+        </p>
+
+    </div>
+
+
+
+    <!-- FORM -->
+
+    <form
+        class="login-form"
+        id="loginForm"
+    >
+
+
+        <!-- ERROR -->
+
+        <div
+            class="error-message"
+            id="loginError"
+        >
+            Please enter your email and password.
+        </div>
+
+
+        <!-- EMAIL -->
+
+        <div class="input-group">
+
+            <label>
+                Email Address
+            </label>
+
+            <div class="input-wrapper">
+
+                <span class="input-icon">
+                    ✉
+                </span>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="you@example.com"
+                    required
+                >
+
+            </div>
+
+        </div>
+
+
+
+        <!-- PASSWORD -->
+
+        <div class="input-group">
+
+            <label>
+                Password
+            </label>
+
+            <div class="input-wrapper">
+
+                <span class="input-icon">
+                    🔒
+                </span>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button
+                    type="button"
+                    class="password-toggle"
+                    onclick="togglePassword()"
+                    id="passwordToggle"
+                >
+                    👁
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- OPTIONS -->
+
+        <div class="login-options">
+
+            <label class="remember">
+
+                <input
+                    type="checkbox"
+                >
+
+                Remember me
+
+            </label>
+
+            <a
+                href="#"
+                class="forgot"
+                onclick="forgotPassword(event)"
+            >
+                Forgot password?
+            </a>
+
+        </div>
+
+
+
+        <!-- LOGIN -->
+
+        <button
+            type="submit"
+            class="login-button"
+            id="loginButton"
+        >
+            Sign In →
+        </button>
+
+
+    </form>
+
+
+
+    <!-- DIVIDER -->
+
+    <div class="divider">
+        OR
+    </div>
+
+
+
+    <!-- DEMO -->
+
+    <button
+        class="demo-button"
+        onclick="demoLogin()"
+    >
+        🚀 Continue with Demo Account
+    </button>
+
+
+
+    <!-- SIGNUP -->
+
+    <div class="signup">
+
+        Don't have an account?
+
+        <a href="signup.html">
+            Create one
+        </a>
+
+    </div>
+
+
+
+    <!-- BACK -->
+
+    <a
+        href="index.html"
+        class="back-home"
+    >
+        ← Back to StudyMate AI
+    </a>
+
+
+</div>
+
+
+
+<script>
+
+    /* PASSWORD */
+
+    function togglePassword() {
+
+        const password =
+            document.getElementById(
+                "password"
+            );
+
+        const button =
+            document.getElementById(
+                "passwordToggle"
+            );
+
+
+        if (
+            password.type ===
+            "password"
+        ) {
+
+            password.type =
+                "text";
+
+            button.textContent =
+                "🙈";
+
+        } else {
+
+            password.type =
+                "password";
+
+            button.textContent =
+                "👁";
+
+        }
+
+    }
+
+
+
+    /* LOGIN */
+
+    document
+        .getElementById("loginForm")
+        .addEventListener(
+            "submit",
+            function(event) {
+
+                event.preventDefault();
+
+
+                const email =
+                    document.getElementById(
+                        "email"
+                    ).value.trim();
+
+
+                const password =
+                    document.getElementById(
+                        "password"
+                    ).value.trim();
+
+
+                const error =
+                    document.getElementById(
+                        "loginError"
+                    );
+
+
+                if (
+                    !email ||
+                    !password
+                ) {
+
+                    error.style.display =
+                        "block";
+
+                    return;
+
+                }
+
+
+                error.style.display =
+                    "none";
+
+
+                const button =
+                    document.getElementById(
+                        "loginButton"
+                    );
+
+
+                button.textContent =
+                    "Signing in...";
+
+                button.disabled =
+                    true;
+
+
+                /*
+                    DEMO LOGIN
+
+                    Later we can connect this
+                    to your real backend/database.
+                */
+
+                setTimeout(() => {
+
+                    window.location.href =
+                        "index.html";
+
+                }, 1200);
+
+            }
+        );
+
+
+
+    /* DEMO ACCOUNT */
+
+    function demoLogin() {
+
+        document.getElementById(
+            "email"
+        ).value =
+            "student@studymate.ai";
+
+
+        document.getElementById(
+            "password"
+        ).value =
+            "studymate";
+
+
+        document.getElementById(
+            "loginForm"
+        ).dispatchEvent(
+            new Event("submit")
+        );
+
+    }
+
+
+
+    /* FORGOT PASSWORD */
+
+    function forgotPassword(event) {
+
+        event.preventDefault();
+
+        alert(
+            "Password recovery will be connected to the backend later."
+        );
+
+    }
+
+</script>
+
+
+</body>
+
+</html>

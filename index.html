@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>StudyMate AI | Smart Learning Assistant</title>
+
+    <!-- Google Font -->
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- CSS -->
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- ==================================================
+     LOADING SCREEN
+================================================== -->
+
+<div id="loader">
+
+    <div class="loader-content">
+
+        <div class="loader-logo">
+            S
+        </div>
+
+        <h2>
+            StudyMate AI
+        </h2>
+
+        <p>
+            Preparing your smart study space...
+        </p>
+
+        <div class="loader-bar">
+            <span></span>
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- ==================================================
+     NAVIGATION BAR
+================================================== -->
+
+<header class="navbar">
+
+
+    <!-- LOGO -->
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            S
+        </div>
+
+        <span>
+            StudyMate <b>AI</b>
+        </span>
+
+    </div>
+
+
+
+    <!-- NAVIGATION LINKS -->
+
+    <nav class="nav-links">
+
+
+        <button
+            class="nav-link active"
+            onclick="showPage('dashboard', this)"
+        >
+            Home
+        </button>
+
+
+        <button
+            class="nav-link"
+            onclick="showPage('ai-chat', this)"
+        >
+            AI Tutor
+        </button>
+
+
+        <button
+            class="nav-link"
+            onclick="showPage('planner', this)"
+        >
+            Planner
+        </button>
+
+
+        <button
+            class="nav-link"
+            onclick="showPage('notes', this)"
+        >
+            Notes
+        </button>
+        <!-- ==================================================
+     NOTES PAGE
+================================================== -->
+
+
+
+
+        <button
+            class="nav-link"
+            onclick="showPage('quiz', this)"
+        >
+            Quiz
+        </button>
+
+
+    </nav>
+
+
+
+    <!-- RIGHT NAVIGATION -->
+
+    <div class="nav-actions">
+        <div class="exam-counter">
+    <span>🎯</span>
+
+    <div>
+        <small>SEE EXAM</small>
+        <strong id="examDays">120</strong>
+        <small>Days</small>
+    </div>
+
+</div>
+
+
+        <button
+            class="theme-btn"
+            onclick="toggleDarkMode()"
+            id="themeButton"
+        >
+            🌙
+        </button>
+
+
+        <button
+            class="login-nav"
+            onclick="goLogin()"
+        >
+            Login
+        </button>
+
+
+        <div class="avatar">
+            S
+        </div>
+
+
+    </div>
+
+
+</header>
+
+
+
+<!-- ==================================================
+     MAIN CONTENT
+================================================== -->
+
+<main class="main">
+
+
+
+<!-- ==================================================
+     HOME PAGE
+================================================== -->
+
+<section
+    id="dashboard"
+    class="page active-page"
+>
+
+
+    <!-- HERO -->
+
+    <div class="hero">
+
+
+        <div class="hero-content">
+
+
+            <span class="hero-badge">
+                ✦ AI POWERED LEARNING
+            </span>
+
+
+            <h1>
+
+                Study smarter.<br>
+
+                <span>
+                    Achieve more.
+                </span>
+
+            </h1>
+
+
+            <p>
+
+                StudyMate AI is your personal learning
+                companion. Understand difficult topics,
+                organize your study schedule and prepare
+                for exams with AI.
+
+            </p>
+
+
+            <div class="hero-buttons">
+
+
+                <button
+                    class="primary-btn"
+                    onclick="showPage('ai-chat')"
+                >
+                    Ask AI Tutor →
+                </button>
+
+
+                <button
+                    class="secondary-btn"
+                    onclick="showPage('planner')"
+                >
+                    Create Study Plan
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- HERO ANIMATION -->
+
+        <div class="hero-visual">
+
+
+            <div class="orb"></div>
+
+
+            <div class="floating-card card-1">
+
+                📚
+
+                <span>
+                    Learn
+                </span>
+
+            </div>
+
+
+            <div class="floating-card card-2">
+
+                🧠
+
+                <span>
+                    Understand
+                </span>
+
+            </div>
+
+
+            <div class="ai-circle">
+
+                ✦
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- ==================================================
+         STATISTICS
+    ================================================== -->
+
+    <div class="stats">
+
+
+        <div class="stat">
+
+            <div class="stat-icon blue">
+                ⏱
+            </div>
+
+            <div>
+
+                <small>
+                    Study Time
+                </small>
+
+                <strong>
+                    12.5 hrs
+                </strong>
+
+                <span>
+                    ↑ 18% this week
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="stat">
+
+            <div class="stat-icon purple">
+                ✓
+            </div>
+
+            <div>
+
+                <small>
+                    Tasks Completed
+                </small>
+
+                <strong>
+                    24
+                </strong>
+
+                <span>
+                    4 remaining
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="stat">
+
+            <div class="stat-icon orange">
+                🔥
+            </div>
+
+            <div>
+
+                <small>
+                    Study Streak
+                </small>
+
+                <strong>
+                    7 Days
+                </strong>
+
+                <span>
+                    Keep going!
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="stat">
+
+            <div class="stat-icon green">
+                ★
+            </div>
+
+            <div>
+
+                <small>
+                    Average Quiz
+                </small>
+
+                <strong>
+                    86%
+                </strong>
+
+                <span>
+                    ↑ 6% improvement
+                </span>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- ==================================================
+         DASHBOARD
+    ================================================== -->
+
+    <div class="dashboard-grid">
+
+
+        <!-- TODAY'S TASKS -->
+
+        <div class="panel">
+
+
+            <div class="panel-title">
+
+
+                <div>
+
+                    <h2>
+                        Today's Tasks
+                    </h2>
+
+                    <p>
+                        Stay organized and productive.
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="outline-btn"
+                    onclick="addTask()"
+                >
+                    + Add Task
+                </button>
+
+
+            </div>
+
+
+
+            <div id="taskList">
+
+
+                <label class="task">
+
+
+                    <input
+                        type="checkbox"
+                        checked
+                    >
+
+
+                    <span class="check"></span>
+
+
+                    <div>
+
+                        <strong>
+                            Complete Physics assignment
+                        </strong>
+
+                        <small>
+                            Science · 30 minutes
+                        </small>
+
+                    </div>
+
+
+                    <span class="status done">
+                        Done
+                    </span>
+
+
+                </label>
+
+
+
+                <label class="task">
+
+
+                    <input
+                        type="checkbox"
+                    >
+
+
+                    <span class="check"></span>
+
+
+                    <div>
+
+                        <strong>
+                            Revise Algebra
+                        </strong>
+
+                        <small>
+                            Mathematics · 45 minutes
+                        </small>
+
+                    </div>
+
+
+                    <span class="status high">
+                        High
+                    </span>
+
+
+                </label>
+
+
+
+                <label class="task">
+
+
+                    <input
+                        type="checkbox"
+                    >
+
+
+                    <span class="check"></span>
+
+
+                    <div>
+
+                        <strong>
+                            Read English chapter
+                        </strong>
+
+                        <small>
+                            English · 25 minutes
+                        </small>
+
+                    </div>
+
+
+                    <span class="status normal">
+                        Normal
+                    </span>
+
+
+                </label>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- SUBJECT PROGRESS -->
+
+        <div class="panel">
+
+
+            <div class="panel-title">
+
+                <div>
+
+                    <h2>
+                        Subject Progress
+                    </h2>
+
+                    <p>
+                        Your learning overview.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="progress-list">
+
+
+                <div class="subject">
+
+                    <div class="progress-info">
+
+                        <span>
+                            Mathematics
+                        </span>
+
+                        <b>
+                            82%
+                        </b>
+
+                    </div>
+
+
+                    <div class="progress">
+
+                        <span
+                            style="width:82%"
+                        ></span>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="subject">
+
+                    <div class="progress-info">
+
+                        <span>
+                            Science
+                        </span>
+
+                        <b>
+                            74%
+                        </b>
+
+                    </div>
+
+
+                    <div class="progress">
+
+                        <span
+                            style="width:74%"
+                        ></span>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="subject">
+
+                    <div class="progress-info">
+
+                        <span>
+                            English
+                        </span>
+
+                        <b>
+                            91%
+                        </b>
+
+                    </div>
+
+
+                    <div class="progress">
+
+                        <span
+                            style="width:91%"
+                        ></span>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="subject">
+
+                    <div class="progress-info">
+
+                        <span>
+                            Social Studies
+                        </span>
+
+                        <b>
+                            68%
+                        </b>
+
+                    </div>
+
+
+                    <div class="progress">
+
+                        <span
+                            style="width:68%"
+                        ></span>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- ==================================================
+         FEATURES
+    ================================================== -->
+
+    <div class="section-heading">
+
+        <h2>
+            Everything you need to study better.
+        </h2>
+
+        <p>
+            One simple platform for your complete
+            learning journey.
+        </p>
+
+    </div>
+
+
+
+    <div class="feature-grid">
+
+
+        <!-- AI TUTOR -->
+
+        <div
+            class="feature-card"
+            onclick="showPage('ai-chat')"
+        >
+
+            <div class="feature-big-icon">
+                ✦
+            </div>
+
+            <h3>
+                AI Tutor
+            </h3>
+
+            <p>
+
+                Ask questions and get simple
+                explanations whenever you need help.
+
+            </p>
+
+            <span>
+                Start learning →
+            </span>
+
+        </div>
+
+
+
+        <!-- PLANNER -->
+
+        <div
+            class="feature-card"
+            onclick="showPage('planner')"
+        >
+
+            <div class="feature-big-icon purple-icon">
+                📅
+            </div>
+
+            <h3>
+                Smart Planner
+            </h3>
+
+            <p>
+
+                Organize your subjects and create
+                productive study sessions.
+
+            </p>
+
+            <span>
+                Plan your day →
+            </span>
+
+        </div>
+
+
+
+        <!-- QUIZ -->
+
+        <div
+            class="feature-card"
+            onclick="showPage('quiz')"
+        >
+
+            <div class="feature-big-icon orange-icon">
+                🧠
+            </div>
+
+            <h3>
+                AI Quiz
+            </h3>
+
+            <p>
+
+                Test your knowledge with personalized
+                practice questions.
+
+            </p>
+
+            <span>
+                Take a quiz →
+            </span>
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- ==================================================
+     AI TUTOR PAGE
+================================================== -->
+
+<section
+    id="ai-chat"
+    class="page"
+>
+
+
+    <div class="page-header">
+
+
+        <div>
+
+            <span class="mini-badge">
+                ✦ AI POWERED
+            </span>
+
+            <h2>
+                StudyMate AI Tutor
+            </h2>
+
+            <p>
+                Ask anything about your studies.
+            </p>
+
+        </div>
+
+
+    </div>
+
+
+
+    <div class="chat-container">
+
+
+        <!-- CHAT HEADER -->
+
+        <div class="chat-header">
+
+
+            <div class="ai-avatar">
+                ✦
+            </div>
+
+
+            <div>
+
+                <strong>
+                    StudyMate AI
+                </strong>
+
+                <small>
+
+                    <span class="online"></span>
+
+                    Online · Ready to help
+
+                </small>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- CHAT MESSAGES -->
+
+        <div
+            class="chat-messages"
+            id="chatMessages"
+        >
+
+
+            <div class="message ai-message">
+
+
+                <div class="message-icon">
+                    ✦
+                </div>
+
+
+                <div class="message-content">
+
+
+                    <strong>
+                        StudyMate AI
+                    </strong>
+
+
+                    <p>
+
+                        Hi! 👋 I'm your AI study assistant.
+                        Ask me about Mathematics, Science,
+                        English or any other subject.
+
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- SUGGESTIONS -->
+
+        <div class="suggestions">
+
+
+            <button
+                onclick="useSuggestion(
+                    'Explain photosynthesis in simple words'
+                )"
+            >
+                🧬 Explain a topic
+            </button>
+
+
+            <button
+                onclick="useSuggestion(
+                    'Make a study plan for today'
+                )"
+            >
+                📅 Make a study plan
+            </button>
+
+
+            <button
+                onclick="useSuggestion(
+                    'Give me 5 mathematics practice questions'
+                )"
+            >
+                🧮 Practice questions
+            </button>
+
+
+        </div>
+
+
+
+        <!-- CHAT INPUT -->
+
+        <div class="chat-input">
+
+
+            <input
+                id="userMessage"
+                type="text"
+                placeholder="Ask StudyMate anything..."
+                onkeydown="handleEnter(event)"
+            >
+
+
+            <button
+                onclick="sendMessage()"
+                id="sendButton"
+            >
+                Send ↑
+            </button>
+
+
+        </div>
+
+
+        <small class="ai-disclaimer">
+
+            AI can make mistakes.
+            Verify important information.
+
+        </small>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- ==================================================
+     PLANNER PAGE
+================================================== -->
+
+<section
+    id="planner"
+    class="page"
+>
+
+
+    <div class="page-header">
+
+
+        <div>
+
+            <span class="mini-badge">
+                ORGANIZE
+            </span>
+
+            <h2>
+                Study Planner 📅
+            </h2>
+
+            <p>
+                Plan your study sessions and stay consistent.
+            </p>
+
+        </div>
+
+
+        <button
+            class="primary-btn"
+            onclick="addSession()"
+        >
+            + New Session
+        </button>
+
+
+    </div>
+
+
+
+    <!-- DAYS -->
+
+    <div class="days">
+
+
+        <div class="day active">
+
+            <small>
+                THU
+            </small>
+
+            <strong>
+                13
+            </strong>
+
+            <span>
+                Today
+            </span>
+
+        </div>
+
+
+        <div class="day">
+
+            <small>
+                FRI
+            </small>
+
+            <strong>
+                14
+            </strong>
+
+            <span>
+                Tomorrow
+            </span>
+
+        </div>
+
+
+        <div class="day">
+
+            <small>
+                SAT
+            </small>
+
+            <strong>
+                15
+            </strong>
+
+            <span>
+                Saturday
+            </span>
+
+        </div>
+
+
+        <div class="day">
+
+            <small>
+                SUN
+            </small>
+
+            <strong>
+                16
+            </strong>
+
+            <span>
+                Sunday
+            </span>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- SCHEDULE -->
+
+    <div class="schedule">
+
+
+        <div class="schedule-row">
+
+
+            <div class="schedule-time">
+                5:00 PM
+            </div>
+
+
+            <div
+                class="schedule-card blue-border"
+            >
+
+                <span>
+                    MATHEMATICS
+                </span>
+
+                <h3>
+                    Algebra Revision
+                </h3>
+
+                <p>
+                    Review equations and solve
+                    practice problems.
+                </p>
+
+                <small>
+                    45 minutes
+                </small>
+
+            </div>
+
+
+        </div>
+
+
+
+        <div class="schedule-row">
+
+
+            <div class="schedule-time">
+                6:00 PM
+            </div>
+
+
+            <div
+                class="schedule-card purple-border"
+            >
+
+                <span>
+                    SCIENCE
+                </span>
+
+                <h3>
+                    Physics — Electricity
+                </h3>
+
+                <p>
+                    Revise current, voltage
+                    and resistance.
+                </p>
+
+                <small>
+                    60 minutes
+                </small>
+
+            </div>
+
+
+        </div>
+
+
+
+        <div class="schedule-row">
+
+
+            <div class="schedule-time">
+                7:30 PM
+            </div>
+
+
+            <div
+                class="schedule-card orange-border"
+            >
+
+                <span>
+                    ENGLISH
+                </span>
+
+                <h3>
+                    Reading Practice
+                </h3>
+
+                <p>
+                    Read one chapter and learn
+                    new vocabulary.
+                </p>
+
+                <small>
+                    30 minutes
+                </small>
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- ==================================================
+     NOTES PAGE
+================================================== -->
+
+<section
+    id="notes"
+    class="page"
+>
+
+
+    <div class="page-header">
+
+
+        <div>
+
+            <span class="mini-badge">
+                ORGANIZE
+            </span>
+
+            <h2>
+                My Notes 📝
+            </h2>
+
+            <p>
+                Keep your important study notes organized.
+            </p>
+
+        </div>
+
+
+        <button
+            class="primary-btn"
+            onclick="addNote()"
+        >
+            + New Note
+        </button>
+
+
+    </div>
+
+
+
+    <div
+        class="notes-grid"
+        id="notesGrid"
+    >
+
+
+        <!-- NOTE 1 -->
+
+        <div class="note-card">
+
+            <span>
+                SCIENCE
+            </span>
+
+            <h3>
+                Photosynthesis
+            </h3>
+
+            <p>
+
+                Plants use sunlight, carbon dioxide
+                and water to produce glucose and oxygen.
+
+            </p>
+
+            <small>
+                Updated today
+            </small>
+
+        </div>
+
+
+
+        <!-- NOTE 2 -->
+
+        <div class="note-card">
+
+            <span class="purple-text">
+                MATHEMATICS
+            </span>
+
+            <h3>
+                Quadratic Equations
+            </h3>
+
+            <p>
+
+                ax² + bx + c = 0.
+                Remember the quadratic formula
+                and discriminant.
+
+            </p>
+
+            <small>
+                Updated yesterday
+            </small>
+
+        </div>
+
+
+
+        <!-- NOTE 3 -->
+
+        <div class="note-card">
+
+            <span class="orange-text">
+                ENGLISH
+            </span>
+
+            <h3>
+                Important Vocabulary
+            </h3>
+
+            <p>
+
+                A collection of useful words
+                and meanings for exam preparation.
+
+            </p>
+
+            <small>
+                Updated 2 days ago
+            </small>
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- ==================================================
+     QUIZ PAGE
+================================================== -->
+
+<section
+    id="quiz"
+    class="page"
+>
+
+
+    <div class="quiz-box">
+
+
+        <div class="quiz-icon">
+            🧠
+        </div>
+
+
+        <span class="mini-badge">
+            AI GENERATED
+        </span>
+
+
+        <h2>
+            Test your knowledge.
+        </h2>
+
+
+        <p>
+
+            Choose a subject and let StudyMate AI
+            create personalized questions for you.
+
+        </p>
+
+
+
+        <div class="quiz-options">
+
+
+            <button
+                onclick="startQuiz('Mathematics')"
+            >
+                📐 Mathematics
+            </button>
+
+
+            <button
+                onclick="startQuiz('Science')"
+            >
+                🔬 Science
+            </button>
+
+
+            <button
+                onclick="startQuiz('English')"
+            >
+                📚 English
+            </button>
+
+
+            <button
+                onclick="startQuiz('Social Studies')"
+            >
+                🌎 Social Studies
+            </button>
+
+
+        </div>
+
+
+
+        <div id="quizResult"></div>
+
+
+    </div>
+
+
+</section>
+
+
+
+</main>
+
+
+
+<!-- ==================================================
+     FOOTER
+================================================== -->
+
+<footer class="footer">
+
+
+    <div>
+
+        <strong>
+            StudyMate AI
+        </strong>
+
+        <p>
+            Your personal AI learning companion.
+        </p>
+
+    </div>
+
+
+    <p>
+        © 2026 StudyMate AI.
+        Built for smarter learning.
+    </p>
+
+
+</footer>
+
+
+
+<!-- TOAST NOTIFICATION -->
+
+<div id="toast"></div>
+
+
+
+<!-- ==================================================
+     JAVASCRIPT
+================================================== -->
+
+<script src="script.js"></script>
+
+
+</body>
+
+</html>
